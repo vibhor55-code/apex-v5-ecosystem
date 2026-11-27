@@ -1,0 +1,23 @@
+name: Apex v5 Daily Telegram Alert
+
+on:
+  schedule:
+    # Runs Monday to Friday at 3:45 PM IST (10:15 AM UTC)
+    - cron: '15 10 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  run-scanner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install yfinance pandas requests
+      - name: Run Apex v5 Telegram Bot
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python apex_v5_telegram_bot.py
